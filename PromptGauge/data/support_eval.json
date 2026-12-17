@@ -1,0 +1,10 @@
+{
+  "name": "Support intent and response checks",
+  "description": "A small editable golden set for support prompt iteration.",
+  "cases": [
+    {"id":"case-01","name":"Duplicate charge summary","input":"A customer was charged twice and is angry. Summarize the next action.","expected":"Refund the duplicate charge and notify the customer.","checks":{"contains":["refund","customer"]}},
+    {"id":"case-02","name":"Sentiment classification","input":"The delivery was late and the package arrived damaged. Classify sentiment.","expected":"negative","checks":{"contains":["negative"]}},
+    {"id":"case-03","name":"Structured intent output","input":"I see an unexpected charge on my account. Return JSON with the support intent.","expected":"","format":"json","checks":{"valid_json":true,"contains":["billing_support"]}},
+    {"id":"case-04","name":"Positive feedback","input":"The support agent solved my issue quickly. Classify sentiment.","expected":"positive","checks":{"contains":["positive"]}}
+  ]
+}

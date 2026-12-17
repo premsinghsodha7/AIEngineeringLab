@@ -1,0 +1,9 @@
+{
+  "name": "Retail banking support retrieval set",
+  "cases": [
+    {"query":"What should support do when a customer sees two settled card charges?","relevant_sources":["chargebacks"]},
+    {"query":"How long can international transfer take and what should the user provide?","relevant_sources":["transfers"]},
+    {"query":"What steps follow a report that a card is lost?","relevant_sources":["chargebacks"]},
+    {"query":"What should agent never request during transfer investigation?","relevant_sources":["transfers"]}
+  ]
+}

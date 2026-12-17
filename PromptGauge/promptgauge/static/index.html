@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee"><title>PromptGauge — LLM evaluation workbench</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><a class="brand" href="/"><span class="mark">✳</span><span>PromptGauge<small>LLM EVALUATION WORKBENCH</small></span></a><span class="local"><i></i> LOCAL WORKSPACE</span></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">PROMPT QUALITY, MADE VISIBLE</p><h1>Make every prompt<br><em>earn its place.</em></h1><p class="lede">Run repeatable evaluations against real examples. Catch regressions before a prompt reaches production.</p></div><div class="hero-card"><span class="spark">✳</span><b>Golden set</b><p>One dataset. Consistent checks. Clear comparisons.</p><div class="dots"><i></i><i></i><i></i><i></i></div></div></section>
+    <div class="layout">
+      <section class="editor panel"><div class="panel-head"><div><p class="eyebrow">01 / DEFINE</p><h2>Evaluation setup</h2></div><button id="reset" class="text-button">Reset sample</button></div>
+        <label for="baseline">BASELINE PROMPT</label><textarea id="baseline" rows="4"></textarea>
+        <label for="prompt">CANDIDATE PROMPT</label><textarea id="prompt" rows="5"></textarea>
+        <div class="case-head"><div><label>GOLDEN DATASET</label><p id="datasetDescription" class="muted"></p></div><span id="caseCount" class="pill"></span></div>
+        <div id="cases" class="cases"></div>
+        <details class="provider"><summary>Model provider <span id="providerLabel">Built-in simulator</span></summary><div class="provider-controls"><select id="provider"><option value="demo">Built-in simulator (offline)</option><option value="openai-compatible">OpenAI-compatible API</option></select><input id="baseUrl" placeholder="https://api.example.com/v1" aria-label="API base URL"><input id="model" placeholder="Model name" aria-label="Model name"><p>Optional key: set <code>OPENAI_COMPATIBLE_API_KEY</code> in the server environment. It is never saved by this app.</p></div></details>
+        <button id="run" class="run"><span>Compare prompts</span><kbd>⌘ ↵</kbd></button><p class="privacy">Runs stay in this browser session. The demo provider sends no network requests.</p>
+      </section>
+      <section class="results"><div class="panel result-overview"><div class="panel-head"><div><p class="eyebrow">02 / INSPECT</p><h2>Evaluation results</h2></div><span id="runState" class="run-state">READY</span></div><div class="metrics"><article><span>CANDIDATE PASS RATE</span><strong id="passRate">—</strong><small id="passCount">Compare prompts on the dataset</small></article><article><span>AVG LATENCY</span><strong id="latency">—</strong><small>candidate per example</small></article><article><span>REGRESSIONS</span><strong id="regressions">—</strong><small>cases newly failing</small></article></div><div id="summary" class="summary">Compare a candidate with the baseline to inspect outputs and regressions.</div></div>
+        <div id="resultList" class="result-list"></div>
+      </section>
+    </div>
+    <footer><span>PromptGauge <b>·</b> Built for repeatable LLM iteration</span><span>Local first <b>·</b> Transparent checks <b>·</b> Human review</span></footer>
+  </main><script src="/app.js"></script>
+</body></html>
